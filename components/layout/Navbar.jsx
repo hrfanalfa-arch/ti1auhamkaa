@@ -11,6 +11,7 @@ const desktopLinks = [
   { label: "Beranda", href: "/" },
   { label: "Gallery", href: "/gallery" },
   { label: "Biodata", href: "/biodata" },
+  { label: "Tugas", href: "/tugas" },
   { label: "Girls' Space", href: "/girls" },
   { label: "Boys' Space", href: "/boys" },
   { label: "Credits", href: "/credits" },
@@ -24,7 +25,8 @@ const mobileMenuItems = [
   { label: "Tell Me (Girls)", href: "/girls/tell-me", code: "05", accent: "text-girls-raspberry" },
   { label: "Boys' Space", href: "/boys", code: "06", accent: "text-boys-blue" },
   { label: "Tell Me (Boys)", href: "/boys/tell-me", code: "07", accent: "text-boys-blue" },
-  { label: "Credits", href: "/credits", code: "08", accent: "text-ink" },
+  { label: "Pengumpulan Tugas", href: "/tugas", code: "08", accent: "text-ink" },
+  { label: "Credits", href: "/credits", code: "09", accent: "text-ink" },
 ];
 
 export default function Navbar() {
