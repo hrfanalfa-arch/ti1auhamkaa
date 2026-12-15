@@ -1,4 +1,4 @@
-
+"use client";
 
 import { useState } from "react";
 import { Trash2, Download, FileText, AlertCircle, CheckCircle2 } from "lucide-react";
