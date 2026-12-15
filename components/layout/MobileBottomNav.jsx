@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Images, Users, Sparkles, Gamepad2 } from "lucide-react";
+import { Home, Images, Users, FolderUp, Sparkles, Gamepad2 } from "lucide-react";
 
 const tabs = [
   { label: "Home", href: "/", Icon: Home },
   { label: "Gallery", href: "/gallery", Icon: Images },
   { label: "Biodata", href: "/biodata", Icon: Users },
+  { label: "Tugas", href: "/tugas", Icon: FolderUp },
   { label: "Girls", href: "/girls", Icon: Sparkles },
   { label: "Boys", href: "/boys", Icon: Gamepad2 },
 ];
