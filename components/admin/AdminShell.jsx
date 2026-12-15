@@ -11,6 +11,7 @@ import {
   Award,
   MessageSquare,
   GraduationCap,
+  FolderUp,
   LogOut,
   ExternalLink,
 } from "lucide-react";
@@ -26,6 +27,7 @@ const adminNavItems = [
   { label: "Archive", href: "/admin/archive", Icon: Archive },
   { label: "Credits", href: "/admin/credits", Icon: Award },
   { label: "NGL", href: "/admin/ngl", Icon: MessageSquare },
+  { label: "Tugas", href: "/admin/tugas", Icon: FolderUp },
 ];
 
 export default function AdminShell({ userEmail = "", children }) {
