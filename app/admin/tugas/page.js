@@ -21,7 +21,17 @@ async function AdminTugasContent() {
     );
   }
 
-  return <AdminTugasClient initialSubmissions={data || []} />;
+  const { data: folders } = await supabase
+    .from("task_folders")
+    .select("*")
+    .order("name", { ascending: true });
+
+  return (
+    <AdminTugasClient
+      initialSubmissions={data || []}
+      initialFolders={folders || []}
+    />
+  );
 }
 
 export default function AdminTugasPage() {
