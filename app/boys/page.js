@@ -17,7 +17,7 @@ async function BoysContent() {
 
   return (
     <BoysClient
-      sliderProfiles={activeProfiles.slice(0, 9)}
+      sliderProfiles={activeProfiles.slice(0, 34)}
       totalProfilesCount={activeProfiles.length}
     />
   );

@@ -8,21 +8,22 @@ export const metadata = {
 
 async function AdminBiodataContent() {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("biodata_students")
+  const { data: students, error } = await supabase
+    .from("students")
     .select("*")
     .order("sort_order", { ascending: true })
-    .order("nama", { ascending: true });
+    .order("created_at", { ascending: true });
 
   if (error) {
     return (
       <div className="bg-surface-card border-[1.5px] border-status-error rounded-xl p-5 text-sm text-status-error">
-        Gagal memuat daftar biodata: {error.message}
+        Gagal memuat biodata: {error.message}. Pastikan migrasi
+        005_students.sql sudah dijalankan di Supabase.
       </div>
     );
   }
 
-  return <AdminBiodataClient initialStudents={data || []} />;
+  return <AdminBiodataClient initialStudents={students || []} />;
 }
 
 export default function AdminBiodataPage() {
@@ -30,7 +31,7 @@ export default function AdminBiodataPage() {
     <Suspense
       fallback={
         <div className="bg-surface-card border-[1.5px] border-ink rounded-xl p-6 font-mono text-xs uppercase">
-          Memuat data biodata mahasiswa...
+          Memuat data biodata...
         </div>
       }
     >

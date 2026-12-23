@@ -1,0 +1,12 @@
+
+-- Data awal (contoh) dari data/students.js
+insert into public.students (nim,nama,panggilan,domisili,asal,space,kategori,minat,kelompok,peran_kelas,motto,bio,status,is_sample,sort_order)
+select * from (values
+('2401020014','Bagus Pratama (Contoh)','Bagus','Jakarta Timur','SMAN 8 Jakarta','Boys','Web Dev',array['Frontend','UI Design']::text[],'Cluster 01 (Lab B)','Anggota Kelas','Pelan-pelan yang penting jalan kodenya.','Contoh entri biodata mahasiswa TI 1A. Tertarik di pengembangan antarmuka web dan tata letak responsif.','AKTIF',true,10),
+('2401020021','Ahmad Fikri S. (Contoh)','Fikri','Jakarta Selatan','SMKN 26 Jakarta','Boys','Web Dev',array['Software Eng.','Web Design']::text[],'Cluster 03 (Lab A)','Koordinator Lab (Contoh)','Debug dulu, panik belakangan.','Contoh profil mahasiswa TI 1A dengan minat rekayasa perangkat lunak dan sistem web modern.','AKTIF',true,20),
+('2401020033','Citra Nadhira (Contoh)','Citra','Depok','SMAN 68 Jakarta','Girls','Mobile',array['UI/UX Res.','Mobile Dev']::text[],'Cluster 02 (Lab A)','Sie Dokumentasi (Contoh)','Rapi di desain, jelas di alur.','Contoh profil mahasiswi TI 1A yang fokus di riset pengguna, prototyping mobile, dan dokumentasi kelas.','AKTIF',true,30),
+('2401020042','Daffa Ramadhan (Contoh)','Daffa','Bekasi','SMAN 1 Bekasi','Boys','AI & Data',array['Data Science','Python']::text[],'Cluster 04 (Lab B)','Anggota Kelas','Data nggak pernah bohong kalau bersih.','Contoh biodata mahasiswa TI 1A yang sedang mendalami dasar logika algoritma dan pengolahan data.','AKTIF',true,40),
+('2401020055','Nadia Aulia (Contoh)','Nadia','Jakarta Pusat','MAN 4 Jakarta','Girls','AI & Data',array['Machine Learning','Copywriting']::text[],'Cluster 05 (Lab A)','Konten & Arsip (Contoh)','Belajar bareng biar nggak tumbang sendiri.','Contoh profil mahasiswi TI 1A yang aktif merangkum catatan kuliah dan mengarsipkan funfact kelas.','AKTIF',true,50),
+('2401020068','Rani Kusuma (Contoh)','Rani','Tangerang Selatan','SMKN 1 Tangsel','Girls','Web Dev',array['Frontend','Creative Media']::text[],'Cluster 06 (Lab B)','Media & Zine (Contoh)','Setiap momen kelas layak disimpan.','Contoh profil mahasiswi TI 1A dengan ketertarikan pada desain editorial web dan dokumentasi visual.','AKTIF',true,60)
+) as v(nim,nama,panggilan,domisili,asal,space,kategori,minat,kelompok,peran_kelas,motto,bio,status,is_sample,sort_order)
+where not exists (select 1 from public.students);

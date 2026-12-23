@@ -29,7 +29,7 @@ async function AdminSummaryContent() {
       .select("id", { count: "exact", head: true })
       .eq("space", "boys"),
     supabase.from("archive_items").select("id", { count: "exact", head: true }),
-    supabase.from("biodata_students").select("id", { count: "exact", head: true }),
+    supabase.from("students").select("id", { count: "exact", head: true }),
     supabase
       .from("profiles")
       .select("id", { count: "exact", head: true })
@@ -49,7 +49,7 @@ async function AdminSummaryContent() {
       value: biodataRes.count ?? 0,
       href: "/admin/biodata",
       Icon: GraduationCap,
-      note: "NIM & link website pribadi",
+      note: "Biodata & link portofolio",
     },
     {
       label: "Profil Girls",
