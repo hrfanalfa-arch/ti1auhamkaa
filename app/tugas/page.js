@@ -9,6 +9,7 @@ export const metadata = {
 
 async function TugasContent() {
   let submissions = [];
+  let folders = [];
   let loadError = "";
   try {
     const supabase = await createClient();
@@ -18,11 +19,23 @@ async function TugasContent() {
       .order("created_at", { ascending: false });
     if (error) loadError = error.message;
     else submissions = data || [];
+
+    const { data: folderData } = await supabase
+      .from("task_folders")
+      .select("*")
+      .order("name", { ascending: true });
+    folders = folderData || [];
   } catch (err) {
     loadError = err.message;
   }
 
-  return <TugasClient initialSubmissions={submissions} loadError={loadError} />;
+  return (
+    <TugasClient
+      initialSubmissions={submissions}
+      folders={folders}
+      loadError={loadError}
+    />
+  );
 }
 
 export default function TugasPage() {
