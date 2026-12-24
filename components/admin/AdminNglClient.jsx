@@ -1,7 +1,15 @@
+
 "use client";
 
 import { useState, useMemo } from "react";
-import { Trash2, MessageSquare, AlertCircle, CheckCircle2 } from "lucide-react";
+import {
+  Trash2,
+  MessageSquare,
+  AlertCircle,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+} from "lucide-react";
 import { createClient } from "../../lib/supabase/client";
 
 export default function AdminNglClient({ initialMessages = [] }) {
@@ -10,11 +18,44 @@ export default function AdminNglClient({ initialMessages = [] }) {
   const [deletingMsg, setDeletingMsg] = useState(null);
   const [deletingBusy, setDeletingBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState(null);
+  const [togglingId, setTogglingId] = useState(null);
 
   const visibleMessages = useMemo(() => {
     if (filterSpace === "all") return messages;
     return messages.filter((m) => m.space === filterSpace);
   }, [messages, filterSpace]);
+
+  async function handleToggleHome(m) {
+    if (togglingId) return;
+    setTogglingId(m.id);
+    setStatusMsg(null);
+    const next = !m.show_on_home;
+    try {
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("ngl_messages")
+        .update({ show_on_home: next })
+        .eq("id", m.id);
+      if (error) throw new Error(error.message);
+
+      setMessages((prev) =>
+        prev.map((x) => (x.id === m.id ? { ...x, show_on_home: next } : x))
+      );
+      setStatusMsg({
+        type: "success",
+        text: next
+          ? "Pesan sekarang tampil di beranda (tanpa nama pengirim)."
+          : "Pesan dilepas dari beranda.",
+      });
+    } catch (err) {
+      setStatusMsg({
+        type: "error",
+        text: `Gagal mengubah tampilan beranda: ${err.message}`,
+      });
+    } finally {
+      setTogglingId(null);
+    }
+  }
 
   async function handleConfirmDelete() {
     if (!deletingMsg || deletingBusy) return;
@@ -53,7 +94,9 @@ export default function AdminNglClient({ initialMessages = [] }) {
         </h1>
         <p className="text-sm text-ink-muted mt-1">
           Pesan anonim yang masuk dari Girls&apos; Space &amp; Boys&apos; Space.
-          Hanya admin yang bisa melihat daftar ini.
+          Hanya admin yang bisa melihat daftar ini. Pesan yang Anda tandai
+          &quot;Tampilkan di beranda&quot; akan tampil publik tanpa nama
+          pengirim ({messages.filter((m) => m.show_on_home).length} tampil).
         </p>
       </header>
 
@@ -130,21 +173,46 @@ export default function AdminNglClient({ initialMessages = [] }) {
                   <span className="font-mono text-[11px] text-ink-muted">
                     {new Date(m.created_at).toLocaleString("id-ID")}
                   </span>
+                  {m.show_on_home && (
+                    <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded border border-ink bg-marker-highlight text-ink">
+                      Tampil di beranda
+                    </span>
+                  )}
                 </div>
                 <p className="text-sm md:text-base text-ink whitespace-pre-wrap break-words">
                   {m.message}
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setDeletingMsg(m)}
-                aria-label="Hapus pesan"
-                className="min-h-[38px] px-3 rounded-lg border-[1.5px] border-ink bg-surface-card text-status-error font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:bg-red-50 shrink-0"
-              >
-                <Trash2 size={14} />
-                <span>Hapus</span>
-              </button>
+              <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleToggleHome(m)}
+                  disabled={togglingId === m.id}
+                  aria-label={
+                    m.show_on_home
+                      ? "Lepas dari beranda"
+                      : "Tampilkan di beranda"
+                  }
+                  className={`min-h-[38px] px-3 rounded-lg border-[1.5px] border-ink font-mono text-xs font-bold uppercase inline-flex items-center gap-1 disabled:opacity-60 ${
+                    m.show_on_home
+                      ? "bg-paper-bg text-ink hover:bg-surface-container"
+                      : "bg-marker-highlight text-ink hover:opacity-90"
+                  }`}
+                >
+                  {m.show_on_home ? <EyeOff size={14} /> : <Eye size={14} />}
+                  <span>{m.show_on_home ? "Lepas" : "Tampilkan"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDeletingMsg(m)}
+                  aria-label="Hapus pesan"
+                  className="min-h-[38px] px-3 rounded-lg border-[1.5px] border-ink bg-surface-card text-status-error font-mono text-xs font-bold uppercase inline-flex items-center gap-1 hover:bg-red-50"
+                >
+                  <Trash2 size={14} />
+                  <span>Hapus</span>
+                </button>
+              </div>
             </article>
           ))}
         </div>
