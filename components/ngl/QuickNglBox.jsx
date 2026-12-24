@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -135,7 +136,7 @@ export default function QuickNglBox({ space = "girls" }) {
           </p>
         ) : (
           <p className="font-mono text-[11px] text-girls-plum/85">
-            100% anonim (maks. 280 karakter) — langsung masuk ke kotak masuk admin.
+            100% anonim (maks. 280 karakter) — masuk ke kotak admin. Admin bisa memilih pesan untuk tampil di beranda tanpa nama.
           </p>
         )}
       </div>
@@ -207,7 +208,10 @@ export default function QuickNglBox({ space = "girls" }) {
         </p>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-boys-muted">
-          <span>100% anonim (maks. 280 karakter).</span>
+          <span>
+            100% anonim (maks. 280 karakter). Admin bisa memilih pesan untuk
+            tampil di beranda tanpa nama.
+          </span>
           <Link href="/boys/ngl" className="text-boys-blue font-bold underline">
             Buka NGL →
           </Link>
