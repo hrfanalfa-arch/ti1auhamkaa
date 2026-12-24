@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -73,15 +74,15 @@ export default function SpaceNglClient({
     <Container className="py-6 md:py-10 flex flex-col gap-6 max-w-[740px]">
       <SpaceSubNav space={space} items={subNavItems} />
 
-      {/* Jujur tentang alur pesan NGL */}
       <div
         className={`w-full bg-surface-card rounded-lg p-3.5 border-[1.5px] ${borderClass} flex items-start gap-2.5`}
       >
         <Info size={19} className="shrink-0 mt-0.5" />
         <p className="text-sm leading-snug">
           Pesan yang dikirim tersimpan secara anonim dan{" "}
-          <strong>hanya bisa dibaca oleh admin</strong> untuk ditinjau. Pesan
-          tidak otomatis tampil di website publik.
+          <strong>pertama-tama hanya dibaca oleh admin</strong>. Admin bisa
+          memilih pesan tertentu untuk ditampilkan di beranda{" "}
+          <strong>tanpa nama pengirim</strong>. Pesan lain tetap privat.
         </p>
       </div>
 
@@ -135,8 +136,8 @@ export default function SpaceNglClient({
               Pesan berhasil dikirim
             </h2>
             <p className="text-sm opacity-80 max-w-md">
-              Pesanmu sudah masuk ke kotak admin tanpa nama pengirim dan tidak
-              ditampilkan langsung ke publik.
+              Pesanmu sudah masuk ke kotak admin tanpa nama pengirim. Tidak
+              tampil langsung; admin yang memilih pesan untuk ditampilkan.
             </p>
           </div>
           <button
@@ -157,7 +158,6 @@ export default function SpaceNglClient({
           onSubmit={handleSubmit}
           className={`w-full bg-surface-card rounded-lg p-5 border-[1.5px] ${borderClass} shadow-[3px_3px_0px_#14171F] flex flex-col gap-4`}
         >
-          {/* Honeypot anti-bot tersembunyi */}
           <div className="sr-only" aria-hidden="true">
             <label htmlFor="ngl-website">Website</label>
             <input
